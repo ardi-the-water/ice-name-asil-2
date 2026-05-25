@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گزارش تحقیق نام برند</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css');
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #FAFAFA;
+            color: #1A1A1A;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .premium-card {
+            background: #FFFFFF;
+            transition: all 0.3s ease;
+            border: 1px solid #E5E5E5;
+        }
+
+        .premium-card:hover {
+            border-color: #2D2926;
+            transform: translateY(-2px);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #D1CEC9; }
+    </style>
+</head>
+<body class="antialiased text-gray-900">
+
+    <nav class="sticky top-0 z-50 glass">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <h1 class="text-sm font-bold tracking-[0.2em] uppercase text-gray-800">گزارش تحقیق نام برند</h1>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        
+        <!-- Strategy Section -->
+        <section id="strategy" class="mb-20">
+            <h2 class="text-xs font-bold text-gray-400 uppercase tracking-[0.3em] mb-8">Strategic Foundation</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 border border-gray-100 bg-white shadow-sm">
+                    <div class="text-xl mb-4">💎</div>
+                    <h3 class="font-bold mb-2">اصالت زبانی</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">بهره‌گیری از آواشناسی اوستایی و پهلوی جهت انتقال حس خنکی و قدمت باستانی.</p>
+                </div>
+                <div class="p-8 border border-gray-100 bg-white shadow-sm">
+                    <div class="text-xl mb-4">✨</div>
+                    <h3 class="font-bold mb-2">کدگذاری لوکس</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">استفاده از الگوی نام‌های کوتاه و مینی‌مال برای جای‌گیری در ذهن مخاطب جهانی.</p>
+                </div>
+                <div class="p-8 border border-gray-100 bg-white shadow-sm">
+                    <div class="text-xl mb-4">🕊️</div>
+                    <h3 class="font-bold mb-2">پتانسیل جهانی</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">بهینه‌سازی نوشتار لاتین برای تابلوهای مدرن و هویت بصری در شبکه‌های اجتماعی.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="mb-20">
+            <h2 class="text-xs font-bold text-gray-400 uppercase tracking-[0.3em] mb-8">Data Analytics</h2>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 border border-gray-100 shadow-sm">
+                    <canvas id="radarChart" class="h-64"></canvas>
+                </div>
+                <div class="bg-white p-6 border border-gray-100 shadow-sm">
+                    <canvas id="barChart" class="h-64"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Names Gallery -->
+        <section id="names">
+            <div class="flex flex-col md:flex-row justify-between md:items-end mb-10 gap-6">
+                <div>
+                    <h2 class="text-xs font-bold text-gray-400 uppercase tracking-[0.3em] mb-2">Branding Gallery</h2>
+                    <p class="text-3xl font-light">لیست ۳۰ پیشنهاد نهایی</p>
+                </div>
+                <div class="flex gap-4">
+                    <select id="filterOrigin" class="bg-white border border-gray-200 px-4 py-2 text-sm focus:outline-none">
+                        <option value="all">همه ریشه‌ها</option>
+                        <option value="اوستایی">اوستایی</option>
+                        <option value="پهلوی">پهلوی</option>
+                        <option value="پارسی کهن">پارسی کهن</option>
+                        <option value="شمالی">شمالی</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="namesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Names will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 border-t border-gray-100 text-center">
+        <p class="text-[10px] uppercase tracking-widest text-gray-400">گزارش تحقیق نام برند</p>
+    </footer>
+
+    <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" style="background: rgba(255,255,255,0.8); backdrop-filter: blur(10px);">
+        <div class="bg-white w-full max-w-xl max-h-[90vh] overflow-y-auto p-10 border border-gray-100 shadow-2xl relative transform scale-95 transition-transform duration-300">
+            <button id="closeModal" class="absolute top-6 left-6 text-gray-300 hover:text-black transition">✕</button>
+            <span id="modalRootTag" class="text-[10px] font-bold tracking-widest uppercase text-gray-400"></span>
+            <h2 id="modalNameFa" class="text-4xl font-bold mt-4"></h2>
+            <h3 id="modalNameEn" class="text-sm font-bold text-gray-400 mt-2 mb-8 tracking-widest uppercase"></h3>
+            <p id="modalMeaning" class="text-lg leading-relaxed mb-8"></p>
+            <div id="modalJustification" class="text-sm text-gray-500 border-t pt-8 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <script>
+        const namesData = [
+            { id: 1, fa: "وفرا", en: "VAFRA", root: "اوستایی", category: "cold", meaning: "برف و یخ در زبان کهن اوستایی.", vibe: "سرمای خالص، پاکی بی‌نهایت.", justification: "نامی دو سیلابی با آوای آغازین V که در زبان انگلیسی بسیار قدرتمند و لوکس صدا می‌دهد.", scores: { lux: 98, mod: 95, logo: 99, total: 98 } },
+            { id: 2, fa: "سارتا", en: "SARTA", root: "اوستایی", category: "cold", meaning: "سرد، خنک، نسیم خنک.", vibe: "خنکی دلچسب، طراوت.", justification: "به شدت آوای ایتالیایی دارد اما کاملا ریشه ایرانی باستان دارد.", scores: { lux: 95, mod: 92, logo: 94, total: 96 } },
+            { id: 3, fa: "وارِنا", en: "VARENA", root: "اوستایی", category: "nature", meaning: "نام چهاردهمین سرزمینی که اهورامزدا آفرید.", vibe: "اصالت شمالی، جنگل‌های خنک.", justification: "برای برندی که از شمال ایران شروع می‌شود، هیچ نامی قدرتمندتر از نام باستانی همان منطقه نیست.", scores: { lux: 97, mod: 90, logo: 92, total: 95 } },
+            { id: 4, fa: "سپیتا", en: "SPAETA", root: "اوستایی", category: "soft", meaning: "سفید، درخشان، پاک.", vibe: "پاکی، سفیدی شیر و خامه.", justification: "برای یک دیزاین کاملا مینیمال و سفید، Spaeta فوق‌العاده است.", scores: { lux: 94, mod: 96, logo: 95, total: 93 } },
+            { id: 5, fa: "زِما", en: "ZEMA", root: "اوستایی", category: "cold", meaning: "زمستان، فصل سرما.", vibe: "سرمای قطبی، قدرت.", justification: "نام‌های دارای حرف Z در نورومارکتینگ بسیار محرک هستند.", scores: { lux: 92, mod: 98, logo: 97, total: 96 } },
+            { id: 6, fa: "اَرِدوی", en: "AREDVI", root: "اوستایی", category: "soft", meaning: "رطوبت پاک، آب روان.", vibe: "لطافت روان، جریان آب.", justification: "برای یک برند بستنی که روی بافت نرم تمرکز دارد، این مفهومِ روان بودن استراتژیک است.", scores: { lux: 96, mod: 88, logo: 90, total: 90 } },
+            { id: 7, fa: "واتا", en: "VATA", root: "اوستایی", category: "cold", meaning: "باد، نسیم خنک.", vibe: "سبکی، نسیم خنکی.", justification: "چهار حرفی بودن این اسم، آن را برای لوگوهای بولد بی‌نظیر می‌کند.", scores: { lux: 90, mod: 95, logo: 98, total: 94 } },
+            { id: 8, fa: "پَرَند", en: "PARAND", root: "پهلوی", category: "soft", meaning: "حریر ساده، ابریشم لطیف.", vibe: "نرمی، لطافت روی زبان.", justification: "بهترین توصیف برای بافت یک جلاتوی اصیل، حریر است.", scores: { lux: 97, mod: 89, logo: 88, total: 91 } },
+            { id: 9, fa: "اَنوش", en: "ANUSH", root: "پهلوی", category: "sweet", meaning: "بی‌مرگ، جاودان.", vibe: "شیرینی بهشتی، لذت عمیق.", justification: "Anush Gelato ترکیبی طلایی است.", scores: { lux: 95, mod: 92, logo: 90, total: 93 } },
+            { id: 10, fa: "برفین", en: "BARFIN", root: "پارسی کهن", category: "cold", meaning: "ساخته شده از برف.", vibe: "سرما، خنکی فیزیکی.", justification: "ارتباطی بسیار مستقیم با سرما دارد.", scores: { lux: 89, mod: 88, logo: 90, total: 91 } },
+            { id: 11, fa: "کاسپی", en: "CASPI", root: "شمالی", category: "nature", meaning: "اقوام باستانی شمال ایران.", vibe: "اصالت شمالی، دریای خنک.", justification: "Caspi یک شاهکار برای برندینگ جهانی است.", scores: { lux: 99, mod: 97, logo: 98, total: 99 } },
+            { id: 12, fa: "دیبا", en: "DIBA", root: "پارسی کهن", category: "soft", meaning: "پارچه ابریشمی رنگین.", vibe: "تنوع رنگی، لطافت.", justification: "کوتاه، زیبا و کاملا لوکس است.", scores: { lux: 96, mod: 94, logo: 95, total: 95 } },
+            { id: 13, fa: "پَرنیا", en: "PARNIA", root: "پارسی کهن", category: "soft", meaning: "نوعی پارچه حریر بسیار لطیف.", vibe: "نرمی خارق‌العاده، اشرافی.", justification: "آوایی بسیار ملودیک و موسیقیایی دارد.", scores: { lux: 94, mod: 90, logo: 91, total: 93 } },
+            { id: 14, fa: "تیشتر", en: "TISHTAR", root: "اوستایی", category: "nature", meaning: "ایزد باران و ستاره درخشان.", vibe: "درخشش، قطرات خنک آب.", justification: "یک نام اسطوره‌ای بسیار قوی.", scores: { lux: 90, mod: 85, logo: 89, total: 87 } },
+            { id: 15, fa: "روجا", en: "ROJA", root: "شمالی", category: "nature", meaning: "ستاره صبح.", vibe: "درخشش صبحگاهی، امید.", justification: "نامی کاملا اینستاگرامی و خوش‌آوا.", scores: { lux: 95, mod: 98, logo: 96, total: 97 } },
+            { id: 16, fa: "آوِرین", en: "AVRIN", root: "شمالی", category: "cold", meaning: "ابری، مه‌آلود.", vibe: "ارتفاع، مه‌آلودی کوهستان.", justification: "آوای 'آو' حس مدرن بودن می‌دهد.", scores: { lux: 93, mod: 96, logo: 94, total: 95 } },
+            { id: 17, fa: "سارین", en: "SARIN", root: "پارسی کهن", category: "cold", meaning: "خنکی، طراوت.", vibe: "سرمای ملایم، تمیزی.", justification: "از نظر بصری تقارن زیبایی دارد.", scores: { lux: 91, mod: 95, logo: 92, total: 94 } },
+            { id: 18, fa: "مینو", en: "MINOO", root: "پهلوی", category: "sweet", meaning: "بهشت.", vibe: "طعم بهشتی، کمال.", justification: "مینو در فرهنگ ایرانی نماد بهترینِ هر چیز است.", scores: { lux: 92, mod: 89, logo: 88, total: 91 } },
+            { id: 19, fa: "واران", en: "VARAN", root: "پهلوی", category: "nature", meaning: "باران، رحمت.", vibe: "تازگی، هوای شمال.", justification: "تلفظی قدرتمند و اقتدار بیشتری دارد.", scores: { lux: 90, mod: 93, logo: 92, total: 93 } },
+            { id: 20, fa: "اَفرا", en: "AFRA", root: "شمالی", category: "nature", meaning: "درخت افرا.", vibe: "استواری، سایه خنک.", justification: "کوتاه، با آغازی باز و قدرتمند.", scores: { lux: 94, mod: 97, logo: 96, total: 96 } },
+            { id: 21, fa: "نُوا", en: "NUVA", root: "اوستایی", category: "sweet", meaning: "تازه، جدید.", vibe: "طراوت، مدرنیته.", justification: " Nuva نامیست که متعلق به آینده است.", scores: { lux: 98, mod: 100, logo: 99, total: 99 } },
+            { id: 22, fa: "هورا", en: "HURA", root: "اوستایی", category: "sweet", meaning: "نوشیدنی الهی.", vibe: "مستی و شادی.", justification: "هم ریشه کهن دارد و هم به معنی شادی است.", scores: { lux: 88, mod: 92, logo: 90, total: 92 } },
+            { id: 23, fa: "رایکا", en: "RAIKA", root: "شمالی", category: "sweet", meaning: "محبوب.", vibe: "عشق به بستنی، صمیمیت.", justification: "آوایی تند و پرانرژی برای نسل Z.", scores: { lux: 90, mod: 96, logo: 93, total: 94 } },
+            { id: 24, fa: "آوان", en: "AVAN", root: "پهلوی", category: "nature", meaning: "آب‌ها.", vibe: "جریان سیال، پاکی.", justification: "برای ساخت لوگو تایپ استثنایی است.", scores: { lux: 93, mod: 98, logo: 99, total: 97 } },
+            { id: 25, fa: "نیکا", en: "NIKA", root: "پارسی کهن", category: "soft", meaning: "خوب، نیکو.", vibe: "پاکی، کیفیت بالا.", justification: "نامی جهانی و بسیار مثبت.", scores: { lux: 90, mod: 94, logo: 95, total: 95 } },
+            { id: 26, fa: "هارا", en: "HARA", root: "اوستایی", category: "cold", meaning: "کوهستان.", vibe: "عظمت، قله‌های برفی.", justification: "حس مینیمالیسم آسیایی و دقت.", scores: { lux: 96, mod: 95, logo: 97, total: 97 } },
+            { id: 27, fa: "هوروا", en: "HAURVA", root: "اوستایی", category: "nature", meaning: "کمال، رسایی.", vibe: "کیفیت پریمیوم.", justification: "نشان‌دهنده تعهد برند به استفاده از بهترین مواد.", scores: { lux: 98, mod: 90, logo: 92, total: 91 } },
+            { id: 28, fa: "سیرا", en: "SIRA", root: "اوستایی", category: "nature", meaning: "جریان آب.", vibe: "خنکی جریان آب.", justification: "نامی که در زبان‌های مختلف معانی مثبتی دارد.", scores: { lux: 95, mod: 97, logo: 96, total: 97 } },
+            { id: 29, fa: "تاری", en: "TARI", root: "پهلوی", category: "cold", meaning: "طراوت، تری.", vibe: "تازگی، رفع عطش.", justification: "کوتاه بودن آن برای بسته‌بندی‌های مینیمال عالی است.", scores: { lux: 88, mod: 92, logo: 90, total: 92 } },
+            { id: 30, fa: "رَخش", en: "ROKHSH", root: "پهلوی", category: "cold", meaning: "درخشان.", vibe: "شکوه، لوکس بودن.", justification: "ترکیبی از نور و عظمت.", scores: { lux: 97, mod: 90, logo: 94, total: 91 } }
+        ];
+
+        // Charts
+        const top5 = [...namesData].sort((a,b) => b.scores.total - a.scores.total).slice(0,5);
+        new Chart(document.getElementById('radarChart'), {
+            type: 'radar',
+            data: { labels: top5.map(n => n.en), datasets: [{ label: 'Luxury Score', data: top5.map(n => n.scores.lux), backgroundColor: 'rgba(0,0,0,0.1)' }] },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: { labels: top5.map(n => n.en), datasets: [{ label: 'Total Index', data: top5.map(n => n.scores.total), backgroundColor: '#1A1A1A' }] },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        const grid = document.getElementById('namesGrid');
+        function render(filter = 'all') {
+            const filtered = filter === 'all' ? namesData : namesData.filter(n => n.root === filter);
+            grid.innerHTML = filtered.map(item => `
+                <div class="premium-card p-6 cursor-pointer" onclick="openModal(${item.id})">
+                    <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">${item.root}</span>
+                    <h3 class="text-2xl font-bold mt-2">${item.fa}</h3>
+                    <p class="text-[10px] text-gray-400 font-bold tracking-widest uppercase mt-1 mb-4">${item.en}</p>
+                    <p class="text-sm text-gray-500 line-clamp-2">${item.meaning}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('filterOrigin').onchange = (e) => render(e.target.value);
+
+        const modal = document.getElementById('modal');
+        function openModal(id) {
+            const item = namesData.find(i => i.id === id);
+            document.getElementById('modalRootTag').textContent = item.root;
+            document.getElementById('modalNameFa').textContent = item.fa;
+            document.getElementById('modalNameEn').textContent = item.en;
+            document.getElementById('modalMeaning').textContent = item.meaning;
+            document.getElementById('modalJustification').textContent = item.justification;
+            modal.classList.add('opacity-100', 'pointer-events-auto');
+            modal.querySelector('.transform').classList.replace('scale-95', 'scale-100');
+        }
+
+        document.getElementById('closeModal').onclick = () => {
+            modal.classList.remove('opacity-100', 'pointer-events-auto');
+            modal.querySelector('.transform').classList.replace('scale-100', 'scale-95');
+        };
+
+        render();
+    </script>
+</body>
+</html>
